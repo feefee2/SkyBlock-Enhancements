@@ -2,12 +2,12 @@ package com.github.kd_gaming1.skyblockenhancements.feature;
 
 import com.github.kd_gaming1.skyblockenhancements.SkyblockEnhancements;
 import com.github.kd_gaming1.skyblockenhancements.config.SkyblockEnhancementsConfig;
+import com.mojang.blaze3d.platform.InputConstants;
 import eu.midnightdust.lib.config.MidnightConfig;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 public class Fullbright {
 
@@ -31,7 +31,7 @@ public class Fullbright {
                 KeyMappingHelper.registerKeyMapping(
                         new KeyMapping(
                                 "key.skyblock_enhancements.fullbright",
-                                GLFW.GLFW_KEY_UNKNOWN,
+                                InputConstants.UNKNOWN.getValue(),
                                 CATEGORY));
     }
 

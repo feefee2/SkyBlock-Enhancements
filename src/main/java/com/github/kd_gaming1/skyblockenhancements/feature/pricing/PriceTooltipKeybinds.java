@@ -2,11 +2,8 @@ package com.github.kd_gaming1.skyblockenhancements.feature.pricing;
 
 import com.github.kd_gaming1.skyblockenhancements.feature.KeybindCategories;
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.Window;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Registers and tracks the two price-modifier keybinds:
@@ -31,13 +28,13 @@ public final class PriceTooltipKeybinds {
         fullStackKey = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping(
                         "key.skyblock_enhancements.full_stack_price",
-                        GLFW.GLFW_KEY_LEFT_CONTROL,
+                        InputConstants.KEY_LCONTROL,
                         CATEGORY));
 
         currentAmountKey = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping(
                         "key.skyblock_enhancements.current_amount_price",
-                        GLFW.GLFW_KEY_LEFT_SHIFT,
+                        InputConstants.KEY_LSHIFT,
                         CATEGORY));
     }
 
@@ -69,29 +66,26 @@ public final class PriceTooltipKeybinds {
         return currentAmountKey.getTranslatedKeyMessage().getString();
     }
 
-    // ── GLFW polling ───────────────────────────────────────────────────────────
+    // ── Physical key polling ───────────────────────────────────────────────────
 
     /**
-     * Queries GLFW directly to determine whether a key is physically pressed.
+     * Queries the window input state to determine whether a key is physically pressed.
      * This bypasses Minecraft's {@link KeyMapping#setAll()} / {@code isDown()}
      * logic which can be stale or reset while GUI screens are open.
      *
-     * <p>Uses reflection to read {@code KeyMapping.key} (protected, no getter)
+     * <p>Uses Fabric API to read {@code KeyMapping.key}
      * so rebound keys are detected correctly.
      */
     private static boolean isKeyPhysicallyDown(KeyMapping mapping) {
         if (mapping == null) return false;
 
         InputConstants.Key key = getBoundKey(mapping);
-        if (key == null || key.getType() != InputConstants.Type.KEYSYM) return false;
+        if (key == null || key.getType() != InputConstants.Type.KEYBOARD) return false;
 
         int keyCode = key.getValue();
         if (keyCode == InputConstants.UNKNOWN.getValue()) return false;
 
-        Minecraft mc = Minecraft.getInstance();
-        Window window = mc.getWindow();
-
-        return InputConstants.isKeyDown(window, keyCode);
+        return InputConstants.isKeyDown(keyCode);
     }
 
     /** Reads the current {@code KeyMapping.key} via Fabric API. */

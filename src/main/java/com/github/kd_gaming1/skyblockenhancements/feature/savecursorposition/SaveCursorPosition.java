@@ -56,7 +56,7 @@ public final class SaveCursorPosition {
     }
 
     /**
-     * Called from {@code MouseHandler.releaseMouse()} before GLFW is asked to move the cursor.
+     * Called from {@code MouseHandler.releaseMouse()} before the window is asked to move the cursor.
      * If the saved position is still fresh and the screen centre matches, returns the cursor
      * position that should be used instead of the centre.
      */

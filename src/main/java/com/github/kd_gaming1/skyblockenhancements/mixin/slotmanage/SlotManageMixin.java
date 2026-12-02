@@ -2,6 +2,7 @@ package com.github.kd_gaming1.skyblockenhancements.mixin.slotmanage;
 
 import com.github.kd_gaming1.skyblockenhancements.config.SkyblockEnhancementsConfig;
 import com.github.kd_gaming1.skyblockenhancements.feature.slotmanage.SlotManager;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -62,12 +63,12 @@ public abstract class SlotManageMixin {
             if (inInventory && bindEnabled) {
                 Slot slot = getHoveredSlot(event.x(), event.y());
                 if (slot != null) {
-                    if (event.button() == 0) {
+                    if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
                         SlotManager.handleBindClick(slot);
                         if (slot.container instanceof Inventory) {
                             SlotManager.beginDrag(slot.getContainerSlot());
                         }
-                    } else if (event.button() == 1) {
+                    } else if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
                         SlotManager.unbindSlot(slot);
                     }
                 }
@@ -84,7 +85,7 @@ public abstract class SlotManageMixin {
         if (slot == null || !(slot.container instanceof Inventory)) {
             return;
         }
-        if (event.button() == 0) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             if (!menu.getCarried().isEmpty()) {
                 return;
             }
@@ -103,7 +104,7 @@ public abstract class SlotManageMixin {
             }
             slotClicked(source, source.index, hotbarButton, ContainerInput.SWAP);
             cir.setReturnValue(true);
-        } else if (event.button() == 1) {
+        } else if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
             if (SlotManager.unbindSlot(slot)) {
                 cir.setReturnValue(true);
             }
@@ -121,13 +122,13 @@ public abstract class SlotManageMixin {
             return;
         }
         // A left-release over the opposite side of where the press started completes a drag-to-bind.
-        if (bindEnabled && (Object) this instanceof InventoryScreen && event.button() == 0) {
+        if (bindEnabled && (Object) this instanceof InventoryScreen && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             SlotManager.handleBindDragRelease(getHoveredSlot(event.x(), event.y()));
         }
         cir.setReturnValue(true); // press was swallowed in edit mode; swallow the matching release too
     }
 
-    @Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "slotClicked(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V", at = @At("HEAD"), cancellable = true)
     private void sbe$blockLockedSlot(Slot slot, int slotId, int buttonNum, ContainerInput containerInput, CallbackInfo ci) {
         if (!SkyblockEnhancementsConfig.enableSlotLocking) {
             return;

@@ -18,7 +18,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
-import org.lwjgl.glfw.GLFW;
 
 import java.nio.file.Path;
 import java.util.Collections;
@@ -74,7 +73,7 @@ public final class SlotManager {
         editKey = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping(
                         "key.skyblock_enhancements.lock_slot",
-                        GLFW.GLFW_KEY_L,
+                        InputConstants.KEY_L,
                         KeybindCategories.GENERAL));
 
         ClientTickEvents.END_CLIENT_TICK.register(SlotManager::onClientTick);
@@ -96,7 +95,7 @@ public final class SlotManager {
 
     /** {@code true} if either Shift key is physically held. */
     public static boolean isShiftDown() {
-        return isKeyDown(GLFW.GLFW_KEY_LEFT_SHIFT) || isKeyDown(GLFW.GLFW_KEY_RIGHT_SHIFT);
+        return isKeyDown(InputConstants.KEY_LSHIFT) || isKeyDown(InputConstants.KEY_RSHIFT);
     }
 
     /** Records that a click was handled while in bind mode, so the key release isn't a lock tap. */
@@ -305,7 +304,7 @@ public final class SlotManager {
     private static int boundEditKeyCode() {
         if (editKey == null) return InputConstants.UNKNOWN.getValue();
         InputConstants.Key key = KeyMappingHelper.getBoundKeyOf(editKey);
-        if (key == null || key.getType() != InputConstants.Type.KEYSYM) {
+        if (key == null || key.getType() != InputConstants.Type.KEYBOARD) {
             return InputConstants.UNKNOWN.getValue();
         }
         return key.getValue();
@@ -313,7 +312,7 @@ public final class SlotManager {
 
     private static boolean isKeyDown(int keyCode) {
         if (keyCode == InputConstants.UNKNOWN.getValue()) return false;
-        return InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), keyCode);
+        return InputConstants.isKeyDown(keyCode);
     }
 
     private static void playSound(boolean positive) {

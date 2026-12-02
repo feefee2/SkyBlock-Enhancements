@@ -1,5 +1,8 @@
 ## Update 1.2.1
 
+### **Minecraft support**
+- Updated to Minecraft 26.3; Minecraft 26.2 is no longer supported.
+
 ### **Auto Sprint**
 - Added optional automatic sprinting in SkyBlock, disabled by default.
 - Added a separate setting to allow automatic sprinting in water.

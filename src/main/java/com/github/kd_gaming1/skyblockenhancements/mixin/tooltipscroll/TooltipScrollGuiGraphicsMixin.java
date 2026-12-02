@@ -35,7 +35,7 @@ public abstract class TooltipScrollGuiGraphicsMixin {
      * {@code GuiGraphicsExtractor.renderTooltip}.
      */
     @Redirect(
-            method = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;)V",
+            method = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Z)V",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;positionTooltip(IIIIII)Lorg/joml/Vector2ic;"
@@ -68,7 +68,7 @@ public abstract class TooltipScrollGuiGraphicsMixin {
      * there is a non-zero scroll offset to apply.
      */
     @Inject(
-            method = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;)V",
+            method = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Z)V",
             at = @At("HEAD")
     )
     private void onRenderTooltipHead(
@@ -78,6 +78,7 @@ public abstract class TooltipScrollGuiGraphicsMixin {
             int y,
             ClientTooltipPositioner positioner,
             Identifier style,
+            boolean hasTitle,
             CallbackInfo ci) {
 
         skyblockenhancements$matrixPushed = false;
@@ -101,7 +102,7 @@ public abstract class TooltipScrollGuiGraphicsMixin {
      * The push/pop pairing must always be symmetric.
      */
     @Inject(
-            method = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;)V",
+            method = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Z)V",
             at = @At("TAIL")
     )
     private void onRenderTooltipTail(
@@ -111,6 +112,7 @@ public abstract class TooltipScrollGuiGraphicsMixin {
             int y,
             ClientTooltipPositioner positioner,
             Identifier style,
+            boolean hasTitle,
             CallbackInfo ci) {
 
         if (skyblockenhancements$matrixPushed) {

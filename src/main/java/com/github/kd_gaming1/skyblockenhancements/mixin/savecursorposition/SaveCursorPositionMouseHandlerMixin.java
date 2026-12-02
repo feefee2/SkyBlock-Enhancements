@@ -48,11 +48,11 @@ public class SaveCursorPositionMouseHandlerMixin {
 
     /**
      * Replaces the centre position with the saved cursor position before releaseMouse()
-     * asks GLFW to move the cursor. Updating xpos/ypos here keeps Minecraft's internal
+     * asks the window to move the cursor. Updating xpos/ypos here keeps Minecraft's internal
      * mouse state in sync, so the first rendered frame shows the correct hover/tooltip.
      *
-     * <p>We also call {@code InputConstants.grabOrReleaseMouse} ourselves: when the cursor
-     * mode changes from disabled to normal, the first GLFW cursor-position update may not
+     * <p>We also call {@code InputConstants.releaseMouse} ourselves: when the cursor
+     * mode changes from disabled to normal, the first cursor-position update may not
      * visibly move the cursor on some window systems. Calling it here (before vanilla's
      * call) ensures the visible cursor lands on the restored position immediately.
      */
@@ -67,7 +67,7 @@ public class SaveCursorPositionMouseHandlerMixin {
         if (position != null) {
             this.xpos = position.x();
             this.ypos = position.y();
-            InputConstants.grabOrReleaseMouse(mc.getWindow(), InputConstants.CURSOR_NORMAL, position.x(), position.y());
+            InputConstants.releaseMouse(mc.getWindow(), position.x(), position.y());
         }
     }
 }

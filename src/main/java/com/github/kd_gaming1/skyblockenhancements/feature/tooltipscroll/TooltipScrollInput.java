@@ -1,11 +1,10 @@
 package com.github.kd_gaming1.skyblockenhancements.feature.tooltipscroll;
 
 import com.github.kd_gaming1.skyblockenhancements.config.SkyblockEnhancementsConfig;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import org.lwjgl.glfw.GLFW;
 
 /** Routes mouse-wheel input between tooltips and the screen below them. */
 public final class TooltipScrollInput {
@@ -32,7 +31,7 @@ public final class TooltipScrollInput {
             double mouseY,
             double horizontalAmount,
             double verticalAmount) {
-        if (!shouldScrollTooltip(screen, mouseX, mouseY, verticalAmount) || !isKeyDown(GLFW.GLFW_KEY_LEFT_ALT)) {
+        if (!shouldScrollTooltip(screen, mouseX, mouseY, verticalAmount) || !isKeyDown(InputConstants.KEY_LALT)) {
             return true;
         }
 
@@ -70,7 +69,7 @@ public final class TooltipScrollInput {
         double effective = SkyblockEnhancementsConfig.invertTooltipScroll ? -verticalAmount : verticalAmount;
         double amount = effective * SkyblockEnhancementsConfig.tooltipScrollSpeed;
         boolean goHorizontal = SkyblockEnhancementsConfig.enableHorizontalScroll
-                && isKeyDown(GLFW.GLFW_KEY_LEFT_SHIFT);
+                && isKeyDown(InputConstants.KEY_LSHIFT);
 
         if (goHorizontal) {
             TooltipScrollState.scrollX(amount);
@@ -80,6 +79,6 @@ public final class TooltipScrollInput {
     }
 
     private static boolean isKeyDown(int key) {
-        return GLFW.glfwGetKey(Minecraft.getInstance().getWindow().handle(), key) == GLFW.GLFW_PRESS;
+        return InputConstants.isKeyDown(key);
     }
 }

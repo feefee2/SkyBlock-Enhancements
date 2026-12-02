@@ -1,6 +1,7 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
-// SkyBlock Enhancements: a verbatim copy of the vanilla 26.1 lightmap shader with one extra
+// SkyBlock Enhancements: a copy of the vanilla 26.3 lightmap shader with one extra
 // uniform (FullbrightIntensity) and one extra final blend. Keeping the rest byte-identical to
 // vanilla means normal lighting is unchanged and re-porting to a new Minecraft version is just
 // "re-copy vanilla, re-add the two marked lines". The matching std140 layout is uploaded by
@@ -19,9 +20,9 @@ layout(std140) uniform LightmapInfo {
     vec3 NightVisionColor;
 } lightmapInfo;
 
-in vec2 texCoord;
+layout(location = 0) in vec2 texCoord;
 
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
 
 float get_brightness(float level) {
     return level / (4.0 - 3.0 * level);
